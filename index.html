@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Просмотр ZIP архива</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 10px; }
+        .file-list { list-style: none; padding: 0; }
+        .file-list li { background: #f0f0f0; margin: 5px 0; padding: 10px; border-radius: 5px; font-family: monospace; }
+        .error { color: red; }
+        .loading { color: blue; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📦 Содержимое архива index.zip</h1>
+        <div id="result">
+            <div class="loading">⏳ Загрузка и распаковка ZIP файла...</div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script>
+        fetch('index.zip')
+            .then(response => {
+                if (!response.ok) throw new Error('Файл index.zip не найден');
+                return response.arrayBuffer();
+            })
+            .then(data => {
+                const zip = new JSZip();
+                return zip.loadAsync(data);
+            })
+            .then(zip => {
+                const files = Object.keys(zip.files).sort();
+                const resultDiv = document.getElementById('result');
+                
+                if (files.length === 0) {
+                    resultDiv.innerHTML = '<div class="error">📭 ZIP архив пуст</div>';
+                    return;
+                }
+                
+                let html = '<h2>📄 Список файлов и папок:</h2><ul class="file-list">';
+                files.forEach(file => {
+                    const isFolder = file.endsWith('/');
+                    const icon = isFolder ? '📁' : '📄';
+                    html += `<li>${icon} ${file}</li>`;
+                });
+                html += '</ul><p><small>⚠️ Для просмотра содержимого файлов нужно их скачать</small></p>';
+                resultDiv.innerHTML = html;
+            })
+            .catch(error => {
+                document.getElementById('result').innerHTML = `<div class="error">❌ Ошибка: ${error.message}</div>`;
+            });
+    </script>
+</body>
+</html>
