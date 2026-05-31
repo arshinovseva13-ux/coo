@@ -1,56 +1,177 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Просмотр ZIP архива</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math AI Playground</title>
     <style>
-        body { font-family: Arial; padding: 20px; background: #f5f5f5; }
-        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 10px; }
-        .file-list { list-style: none; padding: 0; }
-        .file-list li { background: #f0f0f0; margin: 5px 0; padding: 10px; border-radius: 5px; font-family: monospace; }
-        .error { color: red; }
-        .loading { color: blue; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .card h2 {
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .status {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            color: #856404;
+        }
+        .status.warning {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            background: #5a67d8;
+        }
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .demo-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+        .demo-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .files-list {
+            background: #f1f3f4;
+            border-radius: 10px;
+            padding: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .files-list ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+        .files-list li {
+            margin: 5px 0;
+        }
+        .folder { color: #764ba2; font-weight: bold; }
+        .file { color: #667eea; }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>📦 Содержимое архива index.zip</h1>
-        <div id="result">
-            <div class="loading">⏳ Загрузка и распаковка ZIP файла...</div>
+        <div class="header">
+            <h1>🧮 Math AI Playground & Dataset Constructor</h1>
+            <p>Интерактивная платформа для математического ИИ и конструирования датасетов</p>
+        </div>
+
+        <div class="card">
+            <div class="status warning">
+                ⚠️ ВНИМАНИЕ: Проект требует сборки<br>
+                Сейчас отображается демо-версия. Для запуска полного React-приложения:
+            </div>
+            <button onclick="window.location.href='https://github.com/arshinovseva13-ux/coo/blob/main/index.zip'">
+                📦 Скачать исходный код (ZIP)
+            </button>
+            <button onclick="window.open('https://github.com/arshinovseva13-ux/coo', '_blank')" style="margin-left: 10px;">
+                🔧 Открыть репозиторий
+            </button>
+        </div>
+
+        <div class="demo-grid">
+            <div class="demo-card">
+                <h3>🤖 AI Ассистент</h3>
+                <p>Помощь в построении математических моделей</p>
+                <button onclick="alert('Функция доступна в полной версии после сборки')">Открыть</button>
+            </div>
+            <div class="demo-card">
+                <h3>📊 Конструктор датасетов</h3>
+                <p>Создание и обработка данных для обучения</p>
+                <button onclick="alert('Функция доступна в полной версии после сборки')">Открыть</button>
+            </div>
+            <div class="demo-card">
+                <h3>🧠 Обучение нейросети</h3>
+                <p>Тренировка моделей на собственных данных</p>
+                <button onclick="alert('Функция доступна в полной версии после сборки')">Открыть</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📁 Файлы в вашем проекте</h2>
+            <div class="files-list" id="fileList">
+                <div>Загрузка списка файлов...</div>
+            </div>
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
     <script>
+        // Загружаем и показываем реальные файлы из ZIP
         fetch('index.zip')
-            .then(response => {
-                if (!response.ok) throw new Error('Файл index.zip не найден');
-                return response.arrayBuffer();
-            })
-            .then(data => {
-                const zip = new JSZip();
-                return zip.loadAsync(data);
-            })
+            .then(response => response.arrayBuffer())
+            .then(data => JSZip.loadAsync(data))
             .then(zip => {
                 const files = Object.keys(zip.files).sort();
-                const resultDiv = document.getElementById('result');
-                
-                if (files.length === 0) {
-                    resultDiv.innerHTML = '<div class="error">📭 ZIP архив пуст</div>';
-                    return;
-                }
-                
-                let html = '<h2>📄 Список файлов и папок:</h2><ul class="file-list">';
+                let html = '<ul>';
                 files.forEach(file => {
                     const isFolder = file.endsWith('/');
+                    const className = isFolder ? 'folder' : 'file';
                     const icon = isFolder ? '📁' : '📄';
-                    html += `<li>${icon} ${file}</li>`;
+                    html += `<li class="${className}">${icon} ${file}</li>`;
                 });
-                html += '</ul><p><small>⚠️ Для просмотра содержимого файлов нужно их скачать</small></p>';
-                resultDiv.innerHTML = html;
+                html += '</ul>';
+                document.getElementById('fileList').innerHTML = html;
             })
-            .catch(error => {
-                document.getElementById('result').innerHTML = `<div class="error">❌ Ошибка: ${error.message}</div>`;
+            .catch(() => {
+                document.getElementById('fileList').innerHTML = '<div style="color: red">⚠️ Не удалось загрузить index.zip</div>';
             });
     </script>
 </body>
